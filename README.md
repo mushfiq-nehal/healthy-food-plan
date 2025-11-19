@@ -1,8 +1,8 @@
-# 🥗 Healthy Food Plan - AI-Powered Food Management & Sustainability Platform
+# 🥗 Healthy Food Plan - Frontend
 
-> **INNOVATEX Hackathon Project** - SDG 2 (Zero Hunger) & SDG 12 (Responsible Consumption)
+A React-based frontend for a smart food management system that helps individuals and families reduce food waste, manage inventory, track consumption, and achieve sustainability goals.
 
-A comprehensive full-stack web application that helps individuals and families reduce food waste, manage inventory, track consumption, and achieve sustainability goals through intelligent recommendations and analytics.
+> **Note:** This is the frontend-only version. You'll need to implement your own backend API.
 
 ## 🌟 Features Implemented
 
@@ -29,35 +29,38 @@ A comprehensive full-stack web application that helps individuals and families r
 
 ## 🏗️ Technology Stack
 
-**Backend:** FastAPI + SQLite + SQLAlchemy + JWT Authentication  
-**Frontend:** React 18 + Vite + Tailwind CSS + Recharts + React Router  
-**Features:** Real-time analytics, responsive design, toast notifications
+- React 18 with Vite
+- Tailwind CSS for styling
+- React Router v6 for navigation
+- Recharts for data visualization
+- Axios for API communication
+- React Hot Toast for notifications
+- Lucide React icons
 
 ## 🚀 Quick Start
 
-### Backend Setup
-```powershell
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-cp .env.example .env
-python seed_db.py
-uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend Setup
+### Installation
 ```powershell
 cd frontend
 npm install
-cp .env.example .env
+```
+
+### Configuration
+Create a `.env` file in the frontend directory:
+```
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+### Run Development Server
+```powershell
 npm run dev
 ```
 
-**Access:**  
-- Frontend: http://localhost:5173  
-- Backend API: http://localhost:8000  
-- API Docs: http://localhost:8000/docs  
+**Access:** http://localhost:5173
+
+## 🔌 Backend API Requirements
+
+The frontend expects a backend API with the following endpoints. See `frontend/src/services/index.js` for the complete API structure.  
 
 ## 📖 User Guide
 
@@ -70,34 +73,78 @@ npm run dev
 7. **Household** → Share inventory with family members  
 8. **Resources** → Browse sustainability tips and guides  
 
-## 🔑 Key API Endpoints
-
+### Authentication
 - `POST /api/v1/auth/register` - User registration  
-- `POST /api/v1/auth/login` - Authentication  
-- `GET /api/v1/inventory` - List inventory  
-- `GET /api/v1/analytics/dashboard` - Dashboard data  
-- `GET /api/v1/recommendations` - Personalized tips  
-- `GET /api/v1/meal-plans/suggestions` - Meal ideas  
+- `POST /api/v1/auth/login` - Login with JWT token
+- `GET /api/v1/auth/me` - Get current user profile
 
-Full documentation: http://localhost:8000/docs
+### Inventory
+- `GET /api/v1/inventory` - List all inventory items
+- `POST /api/v1/inventory` - Add new item
+- `PUT /api/v1/inventory/{id}` - Update item
+- `DELETE /api/v1/inventory/{id}` - Delete item
+- `GET /api/v1/inventory/summary` - Get inventory summary
+
+### Food Items
+- `GET /api/v1/food-items` - List all food items
+
+### Consumption
+- `GET /api/v1/consumption` - List consumption logs
+- `POST /api/v1/consumption` - Log consumption
+
+### Analytics
+- `GET /api/v1/analytics/dashboard` - Dashboard data
+
+### Goals
+- `GET /api/v1/goals` - List goals
+- `POST /api/v1/goals` - Create goal
+- `PUT /api/v1/goals/{id}` - Update goal
+- `DELETE /api/v1/goals/{id}` - Delete goal
+
+### Resources
+- `GET /api/v1/resources` - List resources
+
+### Recommendations
+- `GET /api/v1/recommendations` - Get personalized recommendations
+
+### Meal Planning
+- `GET /api/v1/meal-plans/suggestions` - Get meal suggestions
+
+### Household
+- `GET /api/v1/household` - Get household info
+- `POST /api/v1/household` - Create household
+
+### Notifications
+- `GET /api/v1/notifications/unread-count` - Get unread notification count
 
 ## 📁 Project Structure
 
 ```
-healthy-food-plan/
-├── backend/          # FastAPI backend
-│   ├── app/
-│   │   ├── api/v1/   # API endpoints (12 modules)
-│   │   ├── models/   # Database models (10 tables)
-│   │   ├── schemas/  # Pydantic validation
-│   │   └── seed/     # Seed data scripts
-│   └── seed_db.py    # Database initialization
-├── frontend/         # React frontend
-│   └── src/
-│       ├── pages/    # 9 page components
-│       ├── services/ # API integration
-│       └── contexts/ # Auth state management
-└── README.md
+frontend/
+├── src/
+│   ├── components/
+│   │   └── common/
+│   │       ├── Navbar.jsx
+│   │       └── ProtectedRoute.jsx
+│   ├── contexts/
+│   │   └── AuthContext.jsx
+│   ├── pages/
+│   │   ├── DashboardPage.jsx
+│   │   ├── InventoryPage.jsx
+│   │   ├── ConsumptionPage.jsx
+│   │   ├── GoalsPage.jsx
+│   │   ├── MealPlanningPage.jsx
+│   │   ├── HouseholdPage.jsx
+│   │   ├── ResourcesPage.jsx
+│   │   ├── ProfilePage.jsx
+│   │   ├── LoginPage.jsx
+│   │   └── RegisterPage.jsx
+│   ├── services/
+│   │   └── index.js
+│   ├── App.jsx
+│   └── main.jsx
+├── public/
+└── package.json
 ```
 
 ## 🎨 Design Highlights
@@ -118,68 +165,32 @@ healthy-food-plan/
 - CORS configuration  
 - SQL injection prevention  
 
-## 🧪 Testing
+## 🎨 Pages Implemented
 
-**Manual Testing:**
-1. Register new user → Login  
-2. Add inventory items → Set expiration  
-3. Log consumption → View dashboard  
-4. Create goals → Track progress  
-5. Get meal suggestions → Plan meals  
-
-**API Testing:** Use Swagger UI at http://localhost:8000/docs
-
-## 🚧 Future (Part 2 - AI Integration)
-
-- Receipt OCR scanning  
-- Barcode recognition  
-- ML-powered recommendations  
-- Predictive waste analytics  
-- Voice logging  
-- Mobile app  
-
-## 🤝 Hackathon Requirements Met
-
-✅ Full-stack web application  
-✅ User authentication & profiles  
-✅ Food inventory management  
-✅ Consumption logging & tracking  
-✅ Seeded data (30 foods, 23 resources)  
-✅ Rule-based recommendations  
-✅ Image upload system  
-✅ User dashboard with analytics  
-✅ Clean, responsive UI  
-✅ Comprehensive documentation  
-✅ Easy local setup  
-
-**Bonus Features Added:**  
-- Advanced analytics with charts  
-- Notifications system  
-- Goal setting & tracking  
-- Meal planning  
-- Household sharing  
-- Advanced search & filters  
+1. **Dashboard** - Analytics overview with charts and statistics
+2. **Inventory** - Full CRUD with filters, search, and expiration tracking
+3. **Consumption** - Food consumption logging (*implementation in progress*)
+4. **Goals** - Goal setting and tracking (*implementation in progress*)
+5. **Meal Planning** - Meal suggestions (*implementation in progress*)
+6. **Household** - Family collaboration (*implementation in progress*)
+7. **Resources** - Sustainability tips (*implementation in progress*)
+8. **Profile** - User settings (*implementation in progress*)
+9. **Login/Register** - Authentication flows
 
 ## 🆘 Troubleshooting
 
-**Backend not starting?**  
-```powershell
-python seed_db.py
-pip install -r requirements.txt
-```
+**npm install errors?**  
+Make sure you have Node.js 16+ installed
 
-**Frontend errors?**  
+**API connection failed?**  
+Update `VITE_API_BASE_URL` in `.env` file to point to your backend
+
+**Build errors?**  
 ```powershell
+rm -rf node_modules
 npm install
 ```
 
-**API connection failed?**  
-Check `.env` files in both backend and frontend
-
-## 📧 Support
-
-Built for INNOVATEX Hackathon 2025 🏆
-
 ---
 
-**Let's reduce food waste together! 🌱♻️**
+**Frontend ready for your custom backend! 🚀**
